@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOC Automation Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script>
+        // Auto refresh every 5 seconds
+        setTimeout(function () {
+            location.reload();
+        }, 10000);
+    </script>
+</head>
+<body>
+
+    <h1>SOC Analyst Dashboard</h1>
+
+    <!-- Dashboard Cards -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Attacks</h3>
+            <p>{{ total_attacks }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Critical Attacks</h3>
+            <p>{{ critical_attacks }}</p>
+        </div>
+
+        <div class="card">
+            <h3>High Severity</h3>
+            <p>{{ high_attacks }}</p>
+        </div>
+    </div>
+
+    <!-- Recent Threats Table -->
+    <h2>Recent Threats</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>IP Address</th>
+            <th>Attack Type</th>
+            <th>Severity</th>
+            <th>Timestamp</th>
+        </tr>
+
+        {% for incident in incidents %}
+        <tr>
+            <td>{{ incident[0] }}</td>
+            <td>{{ incident[1] }}</td>
+            <td>{{ incident[2] }}</td>
+            <td class="{{ incident[3] }}">{{ incident[3] }}</td>
+            <td>{{ incident[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Blocked IP Table -->
+    <h2>Blocked IPs</h2>
+
+    <table class="blocked-table">
+        <tr>
+            <th>ID</th>
+            <th>Blocked IP</th>
+            <th>Status</th>
+            <th>Action Taken</th>
+        </tr>
+
+        {% for ip in blocked_ips %}
+        <tr>
+            <td>{{ ip[0] }}</td>
+            <td>{{ ip[1] }}</td>
+            <td class="blocked-status">Blocked</td>
+            <td>Firewall Rule Applied</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
